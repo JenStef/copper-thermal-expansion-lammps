@@ -1,0 +1,52 @@
+# bulk Cu lattice
+
+### Initialization
+##################
+
+variable        x index 1
+variable        y index 1
+variable        z index 1                                                 ### Anything in lowercase is a variable
+
+variable        xx equal 10*$x                                            ### $ is how you call a variable
+variable        yy equal 10*$y
+variable        zz equal 10*$z
+
+units           metal	                        	                  ### See LAMMPS documentation
+atom_style      atomic	                        	                  ### What objects are you simulating; point structures = atomic
+
+pair_style      eam	                        	                  ### What type of pair potential are you using
+
+### Atom Definition
+##################
+
+## lattice         fcc 3.615                    	                  ### Type of lattice and lattice constant
+lattice		   fcc 3.65
+region          box block 0 ${xx} 0 ${yy} 0 ${zz}                         ### represents 0-10 cube
+create_box      1 box	    	                                          ### Creates the box
+create_atoms    1 box		                                          ### Puts atoms in
+
+### Settings
+##################
+
+pair_coeff      1 1 Cu_u3.eam	                                          ### Potential containing numerical definition of force field; can have more than one type of atom. 1 1 means 1 type of 1 atom.
+
+velocity        all create 2100.0 376847 loop geom                        ### Create random velocity on all atoms that are assigned in such a way to correspond to 1500 K. Seed is 376847. 
+
+neighbor        1.0 bin	   	  	                                  ### Truncates double-sum. Only include atoms in a certain region around it. Calculates force by only certain neighbors.
+neigh_modify    every 1 delay 5 check yes                                 ### Sets params for neighbors list; 1 means every step, delay 5 means select every 5
+
+fix             1 all npt temp 1300. 1300. 100. iso 0.0 0.0 1000.0     	  ### NPT = type of ensemble; use temp + 30% 
+
+timestep        0.001 			                                  ### 1 fs; search vibrational frequency. THz is 1^12 Hz,period is 1 ps. Need time stamp to evolve system properly; smaller than period of 1 ps. 			   
+thermo          10			                                  ### Tells LAAMPS when to write the data 
+thermo_style custom  step temp epair emol etotal press vol                ### Output parameters   
+
+dump MyData all xyz 100 dump.xyz     	                                  ### Creates file in xyz format
+###dump m0 all movie 1000 movie.mpg type type size 640 480                ### Output visual of simulation   
+
+### Run a simulation
+##################
+
+run        5000000			                                  ### Run command, number of steps
+
+##################

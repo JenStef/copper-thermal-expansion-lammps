@@ -1,0 +1,19 @@
+name: copper-thermal-expansion
+
+channels:
+
+  - conda-forge
+
+dependencies:
+
+  - python
+
+  - numpy
+
+  - pandas
+
+  - scipy
+
+  - matplotlib
+
+  - jupyter
