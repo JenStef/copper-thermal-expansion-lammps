@@ -158,6 +158,6 @@ Potential extensions include:
 
 ## References
 
-- LAMMPS Documentation
+- LAMMPS documentation
 - Literature values for the thermal expansion coefficient of copper
 - Embedded Atom Method (EAM) potential documentation
